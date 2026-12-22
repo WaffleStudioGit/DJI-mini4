@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini 4 gimbal calibration guide</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="favicon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <p class="eyebrow">Owner helper</p>
+      <h1>DJI Mini 4 gimbal calibration</h1>
+      <p class="lede">
+        This page walks through the official DJI Fly steps. It does not connect
+        to the aircraft, the remote controller, USB, or Wi-Fi.
+      </p>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="model-heading">
+        <h2 id="model-heading">1. Choose the aircraft</h2>
+        <p>
+          DJI sells a Mini 4 Pro and a Mini 4K. There is no separate product
+          named only “Mini 4.” Pick the model printed on the aircraft.
+        </p>
+        <div class="model-row" role="radiogroup" aria-label="Aircraft model">
+          <label class="choice">
+            <input type="radio" name="model" value="pro" checked />
+            <span>Mini 4 Pro</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="model" value="4k" />
+            <span>Mini 4K</span>
+          </label>
+        </div>
+        <p class="model-note" id="model-note"></p>
+      </section>
+
+      <section class="card" aria-labelledby="when-heading">
+        <h2 id="when-heading">2. Confirm this is a gimbal job</h2>
+        <ul>
+          <li>
+            Use gimbal calibration when the camera sits off-center, the horizon
+            is tilted on the ground, or DJI Fly asks for it.
+          </li>
+          <li id="imu-note"></li>
+          <li>
+            After a crash or hard knock, stop and contact DJI Support if the
+            gimbal still misbehaves after the official steps.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="prep-heading">
+        <h2 id="prep-heading">3. Prepare the aircraft</h2>
+        <p>Check each item before you start Auto calibration.</p>
+        <ul class="checks" id="prep-checks">
+          <li>
+            <label>
+              <input type="checkbox" data-check="power-off" />
+              Aircraft is powered off.
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-check="protector" />
+              Gimbal protector is removed.
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-check="surface" />
+              Aircraft is on a hard, level surface with the arms unfolded.
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-check="clear" />
+              <span id="clear-note"></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-check="sd" />
+              microSD card is removed if a previous calibration failed.
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-check="updates" />
+              DJI Fly and aircraft firmware are up to date.
+            </label>
+          </li>
+        </ul>
+        <p class="progress" id="prep-progress" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="connect-heading">
+        <h2 id="connect-heading">4. Connect with the official app</h2>
+        <ol>
+          <li>Power on the remote controller you normally fly with.</li>
+          <li>
+            Power on the aircraft. Wait until the gimbal finishes its startup
+            movement. Do not tap or hold the gimbal.
+          </li>
+          <li id="controller-note"></li>
+          <li>
+            Enter camera view. If you are not already there, tap
+            <strong>Go Fly</strong>.
+          </li>
+        </ol>
+        <p class="note" id="link-note"></p>
+      </section>
+
+      <section class="card" aria-labelledby="auto-heading">
+        <h2 id="auto-heading">5. Run Auto calibration in DJI Fly</h2>
+        <ol>
+          <li>In camera view, tap the <strong>···</strong> menu at the top right.</li>
+          <li>Open <strong>Settings → Control</strong>.</li>
+          <li>
+            Open <strong>Gimbal Settings</strong>, then
+            <strong>Gimbal Calibration</strong>. DJI Support uses this path:
+            <code class="path">Settings → Control → Gimbal Calibration</code>
+          </li>
+          <li>Choose <strong>Auto</strong>.</li>
+          <li>
+            Leave the aircraft still until DJI Fly reports that calibration
+            finished. The camera will move on its own.
+          </li>
+        </ol>
+        <p class="note" id="settings-note"></p>
+      </section>
+
+      <section class="card" aria-labelledby="manual-heading">
+        <h2 id="manual-heading">6. Trim the horizon if it is still off</h2>
+        <p>
+          If Auto finishes and the live view is still slightly tilted, open
+          Gimbal Calibration again and choose <strong>Manual</strong>. DJI Fly
+          then shows Horizontal and Yaw adjustments with on-screen crosshairs.
+          Change one value at a time, then check a straight edge in the live
+          view.
+        </p>
+        <p class="note">
+          Menu names can shift between DJI Fly versions. If you cannot find
+          Gimbal Calibration, update DJI Fly and the aircraft firmware.
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="fail-heading">
+        <h2 id="fail-heading">7. If calibration fails</h2>
+        <p id="fail-intro"></p>
+        <ol>
+          <li>Confirm the gimbal protector was off before power-on, then restart.</li>
+          <li>Update DJI Fly.</li>
+          <li>Remove the microSD card and run Gimbal Calibration again.</li>
+          <li id="firmware-fail-note"></li>
+          <li id="phone-fail-note"></li>
+        </ol>
+        <p>
+          If those steps fail, submit a repair request at
+          <a href="https://repair.dji.com/" rel="noopener noreferrer">repair.dji.com</a>.
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="usb-heading">
+        <h2 id="usb-heading">What USB and Assistant 2 are for</h2>
+        <ul>
+          <li>USB-C on the aircraft charges the battery and can export photos and videos to a computer.</li>
+          <li id="assistant-note"></li>
+          <li>
+            Gimbal calibration stays in DJI Fly, over the linked remote
+            controller.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card sources" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Sources</h2>
+        <ul>
+          <li>
+            <a href="https://dl.djicdn.com/downloads/DJI_Mini_4_Pro/DJI_Mini_4_Pro_User_Manual_EN.pdf" rel="noopener noreferrer">DJI Mini 4 Pro user manual</a>
+          </li>
+          <li>
+            <a href="https://dl.djicdn.com/downloads/DJI_Mini_4K/DJI_Mini_4K_User_Manual_v1.0_EN.pdf" rel="noopener noreferrer">DJI Mini 4K user manual</a>
+          </li>
+          <li>
+            <a href="https://www.dji.com/support/product/mini-4-pro" rel="noopener noreferrer">DJI Mini 4 Pro support</a>
+          </li>
+          <li>
+            <a href="https://www.dji.com/downloads/djiapp/dji-fly" rel="noopener noreferrer">DJI Fly download</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Unofficial owner guide. Follow the prompts in DJI Fly if they differ
+        from this page.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
